@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arif Ali — Data Science & BCA Portfolio</title>
+
+  <!-- SEO & Meta -->
+  <meta name="description" content="Arif Ali — BCA 5th semester student and data science enthusiast. Portfolio featuring Python, SQL, machine learning projects and the CodeWithHarry Data Science certification.">
+  <meta name="keywords" content="Arif Ali, Data Science, BCA, Python, Portfolio, Firozabad, CodeWithHarry">
+  <meta name="author" content="Arif Ali">
+  <meta name="theme-color" content="#0d0d0d">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Arif Ali — Data Science & BCA Portfolio">
+  <meta property="og:description" content="BCA 5th semester student turning messy data into clear decisions. Python, SQL, ML projects.">
+  <meta property="og:image" content="profile.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23ff6b3d'/><text x='50' y='68' font-size='52' font-family='Georgia,serif' font-style='italic' fill='white' text-anchor='middle'>A</text></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Icons & Libraries -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    /* ===== DARK THEME TOKENS ONLY ===== */
+    :root {
+      --bg: #0a0a0a;
+      --bg-elevated: #161616;
+      --bg-alt: #111111;
+      --border: #2a2a2a;
+      --text-primary: #f4f1ec;
+      --text-secondary: #a0a0a0;
+      --text-muted: #6a6a6a;
+      --accent: #ff6b3d;
+      --accent-2: #ffb347;
+      --accent-soft: #2a1408;
+      --accent-text: #ff6b3d;
+      --metric-bg: #0a2e1a;
+      --metric-text: #4ade80;
+      --nav-bg: rgba(10, 10, 10, 0.85);
+      --card-bg: #161616;
+      --cert-bg: #f4f1ec;
+      --cert-text: #0a0a0a;
+      --cert-muted: #4a4a4a;
+      --cert-id: #9a9a9a;
+      --toggle-track: #2a2a2a;
+      --toggle-knob: #ff6b3d;
+      --toggle-icon: #0a0a0a;
+      --glow-1: rgba(255, 107, 61, 0.08);
+      --glow-2: rgba(255, 179, 71, 0.06);
+      --shadow-card: 0 4px 24px -8px rgba(0,0,0,0.5);
+      --shadow-card-hover: 0 20px 50px -16px rgba(255,107,61,0.25);
+      --focus-ring: 0 0 0 3px rgba(255,107,61,0.45);
+      --particle-color: 255, 107, 61;
+      --graph-color-1: #ff6b3d;
+      --graph-color-2: #ffb347;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+
+    body {
+      font-family:'Inter',sans-serif;
+      background:var(--bg);
+      color:var(--text-primary);
+      line-height:1.55;
+      -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
+    }
+
+    ::selection { background:var(--accent); color:#fff; }
+
+    /* ===== CUSTOM SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-2); }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline:none;
+      box-shadow:var(--focus-ring);
+      border-radius:4px;
+    }
+
+    /* ===== SCROLL PROGRESS BAR & ROLLER ===== */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      z-index: 9999;
+      transition: width 0.1s;
+    }
+
+    .scroll-roller {
+      position: fixed;
+      right: 1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 120px;
+      width: 4px;
+      background: var(--border);
+      border-radius: 10px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2px 0;
+    }
+    .scroll-roller-thumb {
+      width: 8px;
+      height: 20px;
+      background: var(--accent);
+      border-radius: 10px;
+      position: absolute;
+      top: 0;
+      transition: top 0.1s;
+    }
+
+    /* ===== DATA SCIENCE GRAPH BACKGROUND CANVAS ===== */
+    #data-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ===== NOISE ===== */
+    .noise {
+      position:fixed; inset:0; z-index:1; pointer-events:none; opacity:0.03;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ===== NAV ===== */
+    .nav {
+      position:sticky; top:0; z-index:100;
+      background:var(--nav-bg);
+      backdrop-filter:blur(20px) saturate(180%);
+      -webkit-backdrop-filter:blur(20px) saturate(180%);
+      border-bottom:1px solid var(--border);
+      padding:1rem 2.5rem;
+      display:flex; justify-content:space-between; align-items:center;
+    }
+
+    .nav-logo {
+      font-family:'Instrument Serif',serif; font-size:1.5rem; font-weight:400;
+      letter-spacing:-.5px; color:var(--text-primary);
+      display:flex; align-items:center; gap:.4rem; text-decoration:none;
+    }
+    .nav-logo .star { color:var(--accent); font-size:1rem; animation:spinStar 6s linear infinite; }
+    @keyframes spinStar { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+
+    .nav-right { display:flex; align-items:center; gap:2rem; }
+    .nav-links { display:flex; gap:2rem; list-style:none; }
+
+    .nav-links a {
+      text-decoration:none; color:var(--text-secondary);
+      font-size:.82rem; font-weight:500;
+      text-transform:uppercase; letter-spacing:1.2px;
+      transition:color .2s; position:relative;
+      cursor: pointer;
+    }
+    .nav-links a::before {
+      content:''; position:absolute; left:-12px; top:50%;
+      width:4px; height:4px; border-radius:50%; background:var(--accent);
+      transform:translateY(-50%) scale(0); transition:transform .25s;
+    }
+    .nav-links a:hover, .nav-links a.active { color:var(--text-primary); }
+    .nav-links a.active::before, .nav-links a:hover::before { transform:translateY(-50%) scale(1); }
+
+    .menu-toggle {
+      display:none; width:40px; height:40px;
+      background:transparent; border:1px solid var(--border);
+      border-radius:10px; cursor:pointer;
+      color:var(--text-primary); font-size:1rem;
+      align-items:center; justify-content:center; transition:all .2s;
+    }
+    .menu-toggle:hover { border-color:var(--accent); color:var(--accent); }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      display:none; position:fixed; top:0; right:-100%;
+      width:80%; max-width:320px; height:100vh;
+      background:var(--bg-elevated); border-left:1px solid var(--border);
+      z-index:200; padding:2rem; flex-direction:column; gap:1.5rem;
+      transition:right .35s cubic-bezier(.4,0,.2,1);
+      box-shadow:-20px 0 40px rgba(0,0,0,0.5);
+    }
+    .mobile-menu.open { right:0; }
+    .mobile-menu .close-btn {
+      align-self:flex-end; width:36px; height:36px;
+      background:transparent; border:1px solid var(--border);
+      border-radius:50%; cursor:pointer; color:var(--text-primary); font-size:.9rem;
+    }
+    .mobile-menu a {
+      text-decoration:none; color:var(--text-primary);
+      font-family:'Instrument Serif',serif; font-size:1.4rem;
+      padding:.5rem 0; border-bottom:1px solid var(--border);
+      transition:color .2s; cursor: pointer;
+    }
+    .mobile-menu a:hover { color:var(--accent); }
+    .mobile-overlay {
+      display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7);
+      z-index:150; opacity:0; transition:opacity .3s;
+    }
+    .mobile-overlay.open { display:block; opacity:1; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position:relative; z-index:2; max-width:1400px; margin:0 auto;
+      padding:4rem 2.5rem 5rem; display:grid;
+      grid-template-columns:1.3fr 1fr; gap:4rem; align-items:center; min-height:85vh;
+    }
+
+    .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:.6rem;
+      font-family:'JetBrains Mono',monospace; font-size:.72rem; font-weight:500;
+      text-transform:uppercase; letter-spacing:2px; color:var(--text-muted);
+      margin-bottom:1.8rem;
+    }
+    .hero-eyebrow .line { width:40px; height:1px; background:var(--accent); }
+    .hero-eyebrow .live-dot {
+      width:7px; height:7px; border-radius:50%; background:#22c55e;
+      box-shadow:0 0 0 3px rgba(34,197,94,.2); animation:pulseGreen 2s infinite;
+    }
+    @keyframes pulseGreen {
+      0%,100% { box-shadow:0 0 0 3px rgba(34,197,94,.2); }
+      50% { box-shadow:0 0 0 7px rgba(34,197,94,0); }
+    }
+
+    .hero h1 {
+      font-family:'Instrument Serif',serif; font-size:clamp(3.2rem,6vw,5.5rem);
+      font-weight:400; line-height:.98; letter-spacing:-2px;
+      margin-bottom:1.8rem; color:var(--text-primary);
+    }
+    .hero h1 .italic { font-style:italic; color:var(--accent); }
+    .hero h1 .outline { -webkit-text-stroke:1.5px var(--text-primary); -webkit-text-fill-color:transparent; }
+
+    .hero-desc {
+      font-size:1.05rem; color:var(--text-secondary);
+      max-width:480px; line-height:1.7; margin-bottom:2.2rem;
+    }
+    .hero-desc strong { color:var(--text-primary); font-weight:600; }
+
+    .hero-cta { display:flex; gap:1rem; flex-wrap:wrap; align-items:center; }
+
+    .btn {
+      display:inline-flex; align-items:center; gap:.6rem;
+      padding:.9rem 1.8rem; border-radius:100px;
+      font-weight:600; font-size:.85rem; text-decoration:none;
+      transition:all .3s cubic-bezier(.4,0,.2,1); cursor:pointer; border:none;
+      text-transform:uppercase; letter-spacing:.8px; font-family:'Inter',sans-serif;
+      position: relative;
+    }
+    .btn-primary { background:var(--text-primary); color:var(--bg); }
+    .btn-primary:hover {
+      background:var(--accent); color:#fff;
+      box-shadow:0 12px 28px -8px rgba(255,107,61,.5);
+    }
+    .btn-download {
+      border:1.5px solid var(--border); color:var(--text-primary); background:transparent;
+    }
+    .btn-download:hover {
+      border-color:var(--accent); color:var(--accent);
+    }
+
+    .hero-right { position:relative; display:flex; justify-content:center; align-items:center; }
+
+    .hero-portrait {
+      position:relative; width:100%; max-width:380px; aspect-ratio:4/5;
+      background:linear-gradient(160deg,var(--accent-soft) 0%,var(--bg-alt) 100%);
+      border-radius:4px; overflow:hidden; box-shadow:var(--shadow-card);
+    }
+    .hero-portrait img {
+      width:100%; height:100%; object-fit:cover; object-position:center;
+      display:block; transition:transform .6s ease;
+    }
+    .hero-portrait:hover img { transform:scale(1.03); }
+    .hero-portrait .portrait-label {
+      position:absolute; bottom:0; left:0; right:0;
+      display:flex; justify-content:space-between; align-items:flex-end;
+      padding:3rem 1.5rem 1.5rem;
+      background:linear-gradient(to top,rgba(0,0,0,0.8) 0%,transparent 100%);
+    }
+    .hero-portrait .portrait-label .name {
+      font-family:'Instrument Serif',serif; font-size:1.6rem; font-style:italic; color:#fff;
+      text-shadow:0 2px 8px rgba(0,0,0,0.4);
+    }
+    .hero-portrait .portrait-label .role {
+      font-family:'JetBrains Mono',monospace; font-size:.65rem;
+      text-transform:uppercase; letter-spacing:1.5px;
+      color:rgba(255,255,255,0.9); text-align:right;
+    }
+
+    .float-badge {
+      position:absolute; background:var(--bg-elevated);
+      border:1px solid var(--border); border-radius:100px;
+      padding:.55rem 1rem; font-size:.72rem; font-weight:600;
+      color:var(--text-primary); display:flex; align-items:center; gap:.45rem;
+      box-shadow:var(--shadow-card); animation:floatBadge 5s ease-in-out infinite; white-space:nowrap;
+    }
+    .float-badge i { color:var(--accent); }
+    .fb-1 { top:8%; left:-8%; animation-delay:0s; }
+    .fb-2 { bottom:18%; right:-2%; animation-delay:-2.5s; }
+    .fb-3 { top:50%; right:-2%; animation-delay:-1.2s; }
+    @keyframes floatBadge {
+      0%,100% { transform:translateY(0); }
+      50% { transform:translateY(-10px); }
+    }
+
+    /* ===== MARQUEE ===== */
+    .marquee {
+      position:relative; z-index:2; border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border); padding:1.2rem 0;
+      overflow:hidden; background:var(--bg-alt);
+    }
+    .marquee-track {
+      display:flex; gap:3rem; animation:scrollMarquee 30s linear infinite; width:max-content;
+    }
+    .marquee-track:hover { animation-play-state:paused; }
+    .marquee-item {
+      font-family:'Instrument Serif',serif; font-size:1.4rem; font-style:italic;
+      color:var(--text-muted); display:flex; align-items:center; gap:3rem; white-space:nowrap;
+    }
+    .marquee-item .sep { color:var(--accent); font-size:.8rem; font-style:normal; }
+    @keyframes scrollMarquee {
+      from { transform:translateX(0); }
+      to { transform:translateX(-50%); }
+    }
+
+    /* ===== SECTION ===== */
+    .section {
+      position:relative; z-index:2; max-width:1400px; margin:0 auto; padding:6rem 2.5rem;
+    }
+    .section-head {
+      display:grid; grid-template-columns:1fr 1fr; gap:3rem;
+      margin-bottom:3.5rem; align-items:end;
+    }
+    .section-eyebrow {
+      font-family:'JetBrains Mono',monospace; font-size:.7rem; font-weight:500;
+      text-transform:uppercase; letter-spacing:2px; color:var(--accent);
+      margin-bottom:1rem; display:flex; align-items:center; gap:.6rem;
+    }
+    .section-eyebrow .num { font-size:.65rem; color:var(--text-muted); }
+    .section-title {
+      font-family:'Instrument Serif',serif; font-size:clamp(2rem,4vw,3rem);
+      font-weight:400; line-height:1.05; letter-spacing:-1px; color:var(--text-primary);
+    }
+    .section-title .italic { font-style:italic; color:var(--accent); }
+    .section-desc {
+      font-size:.92rem; color:var(--text-secondary);
+      line-height:1.7; max-width:400px; justify-self:end; align-self:end;
+    }
+
+    /* ===== BENTO ===== */
+    .bento {
+      display:grid; grid-template-columns:repeat(6,1fr);
+      grid-auto-rows:minmax(180px,auto); gap:1.2rem;
+    }
+    .bento-card {
+      background:var(--card-bg); border:1px solid var(--border);
+      border-radius:20px; padding:1.8rem; position:relative; overflow:hidden;
+      display:flex; flex-direction:column; justify-content:space-between;
+      transition:all .35s cubic-bezier(.4,0,.2,1);
+      box-shadow:var(--shadow-card); text-decoration:none; color:inherit;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .bento-card:hover {
+      border-color:var(--accent); box-shadow:var(--shadow-card-hover);
+    }
+    .bento-card.large { grid-column:span 4; grid-row:span 2; }
+    .bento-card.medium { grid-column:span 2; grid-row:span 1; }
+    .bento-card.small { grid-column:span 2; grid-row:span 1; }
+    .bento-card.wide { grid-column:span 3; grid-row:span 1; }
+
+    .bento-card .card-top {
+      display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;
+    }
+    .bento-card .card-icon {
+      width:44px; height:44px; background:var(--accent-soft);
+      border-radius:12px; display:flex; align-items:center; justify-content:center;
+      font-size:1.1rem; color:var(--accent); transition:transform .3s ease;
+    }
+    .bento-card:hover .card-icon { transform:scale(1.1) rotate(-6deg); }
+    .bento-card .card-tag {
+      font-family:'JetBrains Mono',monospace; font-size:.6rem;
+      text-transform:uppercase; letter-spacing:1.5px; color:var(--text-muted);
+      border:1px solid var(--border); padding:.25rem .6rem; border-radius:100px;
+    }
+
+    .bento-card h3 {
+      font-family:'Instrument Serif',serif; font-size:1.5rem; font-weight:400;
+      line-height:1.15; letter-spacing:-.5px; color:var(--text-primary); margin-bottom:.6rem;
+    }
+    .bento-card.large h3 { font-size:2rem; }
+    .bento-card p { font-size:.85rem; color:var(--text-secondary); line-height:1.65; flex:1; }
+    .bento-card .card-metric {
+      display:inline-flex; align-items:center; gap:.35rem;
+      background:var(--metric-bg); color:var(--metric-text);
+      font-size:.7rem; font-weight:600; padding:.35rem .8rem; border-radius:100px;
+      align-self:flex-start; margin-top:1rem; font-family:'JetBrains Mono',monospace;
+    }
+    .bento-card.large .card-visual {
+      position:absolute; top:0; right:0; width:50%; height:100%;
+      background:radial-gradient(circle at 70% 30%,var(--accent-soft),transparent 70%);
+      pointer-events:none;
+    }
+
+    .bento-card.cert {
+      background:var(--cert-bg); color:var(--cert-text); border-color:transparent;
+    }
+    .bento-card.cert .card-icon { background:rgba(0,0,0,.1); color:var(--accent); }
+    .bento-card.cert h3 { color:var(--cert-text); }
+    .bento-card.cert p { color:var(--cert-muted); }
+    .bento-card.cert .card-tag { color:var(--cert-muted); border-color:rgba(0,0,0,.15); }
+    .bento-card.cert .cert-id {
+      font-family:'JetBrains Mono',monospace; font-size:.6rem; color:var(--cert-id);
+      margin-top:.8rem; word-break:break-all; letter-spacing:.3px;
+    }
+
+    .bento-card.skills-card .skill-pills {
+      display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.8rem;
+    }
+    .bento-card.skills-card .pill {
+      background:var(--bg-alt); border:1px solid var(--border);
+      padding:.35rem .85rem; border-radius:100px; font-size:.75rem; font-weight:500;
+      color:var(--text-primary); transition:all .2s;
+    }
+    .bento-card.skills-card .pill:hover {
+      background:var(--accent); color:#fff; border-color:var(--accent); transform:translateY(-2px);
+    }
+
+    .bento-card.stats-card {
+      justify-content:center; align-items:center; text-align:center;
+      background:linear-gradient(135deg,var(--accent-soft),var(--bg-alt));
+    }
+    .bento-card.stats-card .big-num {
+      font-family:'Instrument Serif',serif; font-size:3.5rem; font-weight:400;
+      line-height:1; color:var(--accent); letter-spacing:-2px;
+    }
+    .bento-card.stats-card .big-lbl {
+      font-family:'JetBrains Mono',monospace; font-size:.65rem;
+      text-transform:uppercase; letter-spacing:2px; color:var(--text-muted); margin-top:.3rem;
+    }
+
+    /* ===== EDUCATION ===== */
+    .edu-timeline {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; position:relative;
+    }
+    .edu-timeline::before {
+      content:''; position:absolute; top:28px; left:0; right:0; height:1px;
+      background:linear-gradient(to right,var(--accent),var(--border),transparent); z-index:0;
+    }
+    .edu-step { position:relative; z-index:1; padding-top:60px; }
+    .edu-step::before {
+      content:''; position:absolute; top:22px; left:0;
+      width:14px; height:14px; border-radius:50%; background:var(--bg);
+      border:2.5px solid var(--accent); box-shadow:0 0 0 4px var(--bg); transition:all .3s;
+    }
+    .edu-step:hover::before { background:var(--accent); transform:scale(1.2); }
+
+    .edu-step .step-year {
+      font-family:'JetBrains Mono',monospace; font-size:.7rem; font-weight:600;
+      text-transform:uppercase; letter-spacing:1.5px; color:var(--accent); margin-bottom:.6rem;
+    }
+    .edu-step h4 {
+      font-family:'Instrument Serif',serif; font-size:1.3rem; font-weight:400;
+      line-height:1.2; color:var(--text-primary); margin-bottom:.3rem;
+    }
+    .edu-step .school { font-size:.82rem; color:var(--text-muted); margin-bottom:.8rem; }
+    .edu-step .score-badge {
+      display:inline-block; background:var(--accent-soft); color:var(--accent-text);
+      font-family:'JetBrains Mono',monospace; font-size:.75rem; font-weight:600;
+      padding:.3rem .8rem; border-radius:100px;
+    }
+    .edu-step .sem-note {
+      font-family:'JetBrains Mono',monospace; font-size:.65rem; color:var(--text-muted);
+      margin-top:.6rem; display:flex; align-items:center; gap:.4rem;
+    }
+    .edu-step .sem-note i { color:var(--accent); }
+
+    .sem-progress {
+      margin-top:.7rem; height:5px; background:var(--bg-alt);
+      border-radius:10px; overflow:hidden; border:1px solid var(--border);
+    }
+    .sem-progress .fill {
+      height:100%; background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      border-radius:10px; width:0; transition:width 1.4s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ===== CONTACT & FORM ===== */
+    .contact-section {
+      position:relative; z-index:2; max-width:1400px; margin:0 auto;
+      padding:6rem 2.5rem; border-top:1px solid var(--border);
+    }
+    .contact-inner {
+      display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start;
+    }
+    .contact-title {
+      font-family:'Instrument Serif',serif; font-size:clamp(2.5rem,5vw,4rem);
+      font-weight:400; line-height:1.05; letter-spacing:-1.5px;
+      color:var(--text-primary); margin-bottom:1.2rem;
+    }
+    .contact-title .italic { font-style:italic; color:var(--accent); }
+    .contact-desc {
+      font-size:1rem; color:var(--text-secondary);
+      line-height:1.7; max-width:440px; margin-bottom:2rem;
+    }
+    .contact-links { display:flex; flex-direction:column; gap:1rem; }
+    .contact-link {
+      display:flex; align-items:center; gap:1rem; padding:1rem 1.2rem;
+      background:var(--card-bg); border:1px solid var(--border); border-radius:14px;
+      text-decoration:none; color:var(--text-primary); transition:all .25s;
+    }
+    .contact-link:hover {
+      border-color:var(--accent); transform:translateX(4px); box-shadow:var(--shadow-card);
+    }
+    .contact-link .cl-icon {
+      width:40px; height:40px; border-radius:10px; background:var(--accent-soft);
+      color:var(--accent); display:flex; align-items:center; justify-content:center;
+      font-size:1rem; flex-shrink:0;
+    }
+    .contact-link .cl-text { display:flex; flex-direction:column; gap:.1rem; min-width:0; }
+    .contact-link .cl-label {
+      font-family:'JetBrains Mono',monospace; font-size:.6rem;
+      text-transform:uppercase; letter-spacing:1.5px; color:var(--text-muted);
+    }
+    .contact-link .cl-value {
+      font-size:.88rem; font-weight:500; color:var(--text-primary);
+      overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    }
+    .contact-link .cl-arrow {
+      margin-left:auto; color:var(--text-muted); transition:all .2s; flex-shrink:0;
+    }
+    .contact-link:hover .cl-arrow { color:var(--accent); transform:translateX(3px); }
+
+    .contact-form {
+      background:var(--card-bg); border:1px solid var(--border);
+      border-radius:24px; padding:2.5rem;
+      box-shadow:var(--shadow-card);
+    }
+    .contact-form h3 {
+      font-family:'Instrument Serif',serif; font-size:1.8rem; font-weight:400;
+      margin-bottom:1.5rem; color:var(--text-primary);
+    }
+    .form-group { margin-bottom:1.2rem; }
+    .form-group label {
+      display:block; font-family:'JetBrains Mono',monospace;
+      font-size:.65rem; text-transform:uppercase; letter-spacing:1.5px;
+      color:var(--text-muted); margin-bottom:.5rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width:100%; padding:.9rem 1rem;
+      background:var(--bg-alt); border:1px solid var(--border);
+      border-radius:12px; font-family:'Inter',sans-serif;
+      font-size:.9rem; color:var(--text-primary);
+      transition:all .2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline:none; border-color:var(--accent);
+      background:var(--bg);
+    }
+    .form-group textarea { resize:vertical; min-height:120px; }
+    .form-btn {
+      width:100%; padding:1rem; background:var(--text-primary);
+      color:var(--bg); border:none; border-radius:12px;
+      font-weight:600; font-size:.9rem; text-transform:uppercase;
+      letter-spacing:1px; cursor:pointer; transition:all .3s;
+      font-family:'Inter',sans-serif;
+    }
+    .form-btn:hover {
+      background:var(--accent); color:#fff;
+      transform:translateY(-2px);
+      box-shadow:0 10px 20px -8px rgba(255,107,61,.5);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      position:relative; z-index:2; max-width:1400px; margin:0 auto;
+      padding:3rem 2.5rem; border-top:1px solid var(--border);
+      display:flex; justify-content:space-between; align-items:center;
+      flex-wrap:wrap; gap:2rem;
+    }
+    .footer-left {
+      font-family:'Instrument Serif',serif; font-size:1.5rem; font-style:italic;
+      color:var(--text-primary);
+    }
+    .footer-left .accent { color:var(--accent); }
+    .footer-right { display:flex; gap:2rem; align-items:center; flex-wrap:wrap; }
+    .footer-right a {
+      font-size:.78rem; text-transform:uppercase; letter-spacing:1.2px;
+      color:var(--text-secondary); text-decoration:none; transition:color .2s;
+    }
+    .footer-right a:hover { color:var(--accent); }
+
+    /* ===== BACK TO TOP BUTTON ===== */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 90;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s;
+      box-shadow: var(--shadow-card);
+    }
+    .back-to-top.visible { opacity: 1; transform: translateY(0); }
+    .back-to-top:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* ===== AI CHATBOT ===== */
+    .chatbot-toggle {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      cursor: pointer;
+      border: 0;
+      padding: 0;
+      box-shadow: 0 10px 30px -10px rgba(255,107,61,0.6);
+      z-index: 1000;
+      transition: transform 0.3s ease;
+    }
+    .chatbot-toggle:hover { transform: scale(1.1); }
+    
+    .chatbot-window {
+      position: fixed;
+      bottom: 6rem;
+      right: 2rem;
+      width: 320px;
+      height: 400px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px -10px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+      z-index: 1000;
+      overflow: hidden;
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .chatbot-window.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .chat-header {
+      background: var(--bg-alt);
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .chat-header button {
+      background: transparent; border: none; cursor: pointer; color: var(--text-muted);
+    }
+    .chat-body {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      font-size: 0.85rem;
+    }
+    .chat-msg {
+      padding: 0.6rem 0.9rem;
+      border-radius: 12px;
+      max-width: 85%;
+      line-height: 1.4;
+    }
+    .chat-msg.bot {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+    .chat-msg.user {
+      background: var(--bg-alt);
+      color: var(--text-primary);
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+    .chat-input-area {
+      padding: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 0.5rem;
+    }
+    .chat-input-area input {
+      flex: 1;
+      padding: 0.6rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+    }
+    .chat-input-area button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      width: 36px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity:0; transform:translateY(30px);
+      transition:opacity .8s cubic-bezier(0.22,1,0.36,1),
+                  transform .8s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        scroll-behavior:auto !important;
+        transition-duration:.01ms !important;
+      }
+      .reveal { opacity:1; transform:none; }
+      #data-canvas { display:none; }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width:1024px) {
+      .hero { grid-template-columns:1fr; gap:3rem; min-height:auto; padding:3rem 1.5rem 4rem; text-align: center; }
+      .hero-right { max-width:320px; margin:0 auto; }
+      .hero-desc { margin-left: auto; margin-right: auto; }
+      .hero-cta { justify-content: center; }
+      .bento { grid-template-columns:repeat(4,1fr); }
+      .bento-card.large { grid-column:span 4; grid-row:span 2; }
+      .bento-card.medium, .bento-card.small { grid-column:span 2; }
+      .bento-card.wide { grid-column:span 4; }
+      .section-head { grid-template-columns:1fr; gap:1rem; text-align: left; }
+      .section-desc { justify-self:start; }
+      .contact-inner { grid-template-columns:1fr; gap:2rem; }
+      .scroll-roller { display: none; }
+    }
+
+    @media (max-width:768px) {
+      .nav { padding:0.8rem 1.2rem; }
+      .nav-links { display:none; }
+      .menu-toggle { display:flex; }
+      .hero h1 { font-size:2.8rem; letter-spacing:-1.5px; }
+      .section { padding:4rem 1.2rem; }
+      .bento { grid-template-columns:1fr; }
+      .bento-card.large, .bento-card.medium, .bento-card.small, .bento-card.wide {
+        grid-column:span 1; grid-row:span 1;
+      }
+      .bento-card.large .card-visual { display:none; }
+      .edu-timeline { grid-template-columns:1fr; gap:2rem; }
+      .edu-timeline::before { display:none; }
+      .edu-step { padding-top:0; padding-left:30px; }
+      .edu-step::before { top:4px; }
+      .footer { flex-direction:column; text-align:center; }
+      .footer-right { justify-content:center; }
+      .float-badge { display:none; }
+      .contact-section { padding:4rem 1.2rem; }
+      .contact-form { padding:1.5rem; }
+      .chatbot-window { width: calc(100% - 2rem); right: 1rem; bottom: 5rem; }
+      .back-to-top { display: none; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- SCROLL PROGRESS BAR & ROLLER -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="scroll-roller">
+    <div class="scroll-roller-thumb" id="scrollRollerThumb"></div>
+  </div>
+
+  <!-- DATA SCIENCE BACKGROUND CANVAS -->
+  <canvas id="data-canvas"></canvas>
+
+  <div class="noise"></div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="#top" class="nav-logo"><span class="star">✦</span> Arif Ali</a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#cert">Cert</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-btn" id="closeMenu" aria-label="Close menu"><i class="fas fa-times"></i></button>
+    <a href="#work">Work</a>
+    <a href="#cert">Certification</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <span class="live-dot"></span>
+        BCA 5th Semester · Available for opportunities
+        <span class="line"></span>
+      </div>
+      <h1>
+        Data is<br>
+        <span class="italic">messy.</span><br>
+        <span class="outline">I make it</span><br>
+        <span class="italic">clear.</span>
+      </h1>
+      <p class="hero-desc">
+        I'm <strong>Arif Ali</strong> — a BCA student in my <strong>5th semester</strong>, passionate about turning raw data into decisions. Currently building practical skills in Python, SQL, and machine learning through hands-on projects.
+      </p>
+      <div class="hero-cta">
+        <a href="#work" class="btn btn-primary magnetic">View Work <i class="fas fa-arrow-right"></i></a>
+        <a href="mailto:arifali87903@gmail.com" class="btn btn-download magnetic"><i class="fas fa-envelope"></i> Contact Me</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-portrait">
+        <img src="profile.jpg" alt="Arif Ali — Data Science Enthusiast" width="768" height="994" fetchpriority="high">
+        <div class="portrait-label">
+          <span class="name">Arif Ali</span>
+          <span class="role">Data Science<br>BCA · 5th Sem</span>
+        </div>
+      </div>
+      <div class="float-badge fb-1"><i class="fas fa-code"></i> Python</div>
+      <div class="float-badge fb-2"><i class="fas fa-chart-pie"></i> Data Science</div>
+      <div class="float-badge fb-3"><i class="fas fa-graduation-cap"></i> 7.98 CGPA</div>
+    </div>
+  </header>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span class="marquee-item">Data Science <span class="sep">✦</span></span>
+      <span class="marquee-item">Python <span class="sep">✦</span></span>
+      <span class="marquee-item">Machine Learning <span class="sep">✦</span></span>
+      <span class="marquee-item">SQL <span class="sep">✦</span></span>
+      <span class="marquee-item">Analytics <span class="sep">✦</span></span>
+      <span class="marquee-item">BCA 5th Sem <span class="sep">✦</span></span>
+      <span class="marquee-item">Data Science <span class="sep">✦</span></span>
+      <span class="marquee-item">Python <span class="sep">✦</span></span>
+      <span class="marquee-item">Machine Learning <span class="sep">✦</span></span>
+      <span class="marquee-item">SQL <span class="sep">✦</span></span>
+      <span class="marquee-item">Analytics <span class="sep">✦</span></span>
+      <span class="marquee-item">BCA 5th Sem <span class="sep">✦</span></span>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section class="section" id="work">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-eyebrow"><span class="num">01</span> Selected Work</div>
+        <h2 class="section-title">Projects that <span class="italic">show the thinking</span></h2>
+      </div>
+      <p class="section-desc">Each project starts with a question and ends with a measurable result. These are the ones that taught me the most.</p>
+    </div>
+
+    <div class="bento">
+      <article class="bento-card large reveal tilt-card">
+        <div class="card-visual"></div>
+        <div class="card-top">
+          <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+          <span class="card-tag">Python · Pandas</span>
+        </div>
+        <div>
+          <h3>EDA — Sales Dataset Analysis</h3>
+          <p>Cleaned and explored a retail sales dataset using Python (Pandas, Matplotlib). Identified top-performing regions and seasonal trends to support inventory decisions. The analysis surfaced patterns that weren't visible in raw spreadsheets.</p>
+          <span class="card-metric">📊 12% insight accuracy improvement</span>
+        </div>
+      </article>
+
+      <article class="bento-card medium reveal tilt-card">
+        <div class="card-top">
+          <div class="card-icon"><i class="fas fa-brain"></i></div>
+          <span class="card-tag">scikit-learn</span>
+        </div>
+        <div>
+          <h3>Student Performance Predictor</h3>
+          <p>Built a linear regression model to predict exam scores from study hours and attendance.</p>
+          <span class="card-metric">🎯 R² = 0.82</span>
+        </div>
+      </article>
+
+      <div class="bento-card small cert reveal tilt-card" id="cert">
+        <div class="card-top">
+          <div class="card-icon"><i class="fas fa-certificate"></i></div>
+          <span class="card-tag">Verified</span>
+        </div>
+        <div>
+          <h3>Data Science Certification</h3>
+          <p>The Ultimate Job Ready Data Science Course — CodeWithHarry, completed 22 June 2026.</p>
+          <div class="cert-id">ID: CWH-THE-ULTIMATE-JOB-READY-DATA-SCIENCE-COURSE-4KEV9Z60</div>
+        </div>
+      </div>
+
+      <article class="bento-card wide reveal tilt-card">
+        <div class="card-top">
+          <div class="card-icon"><i class="fas fa-database"></i></div>
+          <span class="card-tag">MySQL</span>
+        </div>
+        <div>
+          <h3>BCA Coursework — Database Design</h3>
+          <p>Designed normalized schemas and wrote SQL queries for academic projects. Covered joins, aggregation, and basic optimization.</p>
+          <span class="card-metric">🗄️ 3NF compliant schemas</span>
+        </div>
+      </article>
+
+      <div class="bento-card medium skills-card reveal tilt-card" id="skills">
+        <div class="card-top">
+          <div class="card-icon"><i class="fas fa-tools"></i></div>
+          <span class="card-tag">Toolkit</span>
+        </div>
+        <div>
+          <h3>Skills</h3>
+          <div class="skill-pills">
+            <span class="pill">Python</span>
+            <span class="pill">Pandas</span>
+            <span class="pill">NumPy</span>
+            <span class="pill">Matplotlib</span>
+            <span class="pill">scikit-learn</span>
+            <span class="pill">SQL / MySQL</span>
+            <span class="pill">C++ / C</span>
+            <span class="pill">Java</span>
+            <span class="pill">HTML / CSS</span>
+            <span class="pill">Git</span>
+            <span class="pill">MS Excel</span>
+            <span class="pill">Jupyter</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-card small stats-card reveal tilt-card">
+        <div class="big-num" id="cgpa-counter" data-target="7.98">0.00</div>
+        <div class="big-lbl">Current CGPA</div>
+      </div>
+
+      <article class="bento-card small reveal tilt-card">
+        <div class="card-top">
+          <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
+          <span class="card-tag">HTML · CSS</span>
+        </div>
+        <div>
+          <h3>Personal Portfolio</h3>
+          <p>Built from scratch with clean typography, smooth animations, and full dark mode.</p>
+          <span class="card-metric">⚡ 100% hand-coded</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-eyebrow"><span class="num">02</span> Background</div>
+        <h2 class="section-title">The <span class="italic">journey</span> so far</h2>
+      </div>
+      <p class="section-desc">From school to a BCA degree — currently in the 5th semester, with a clear focus on data and computing.</p>
+    </div>
+
+    <div class="edu-timeline">
+      <div class="edu-step reveal">
+        <div class="step-year">2024 — 2027</div>
+        <h4>Bachelor of Computer Applications</h4>
+        <div class="school">J.S. University, Shikohabad, Firozabad</div>
+        <span class="score-badge">CGPA 7.98</span>
+        <div class="sem-progress"><div class="fill" data-width="83%"></div></div>
+        <div class="sem-note"><i class="fas fa-book-open"></i> Currently in 5th semester (5/6)</div>
+      </div>
+
+      <div class="edu-step reveal">
+        <div class="step-year">2024</div>
+        <h4>Intermediate — Science</h4>
+        <div class="school">Urban Public Inter College, Aligarh</div>
+        <span class="score-badge">73.6%</span>
+      </div>
+
+      <div class="edu-step reveal">
+        <div class="step-year">2022</div>
+        <h4>Secondary Education</h4>
+        <div class="school">Ideal Public School, Shikohabad</div>
+        <span class="score-badge">76.8%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-inner">
+      <div class="reveal">
+        <div class="section-eyebrow"><span class="num">03</span> Contact</div>
+        <h2 class="contact-title">Let's build something <span class="italic">clear.</span></h2>
+        <p class="contact-desc">I'm open to internships, collaborations, and data-related projects. The fastest way to reach me is email — I usually reply within a day.</p>
+        
+        <div class="contact-links">
+          <a href="mailto:arifali87903@gmail.com" class="contact-link">
+            <div class="cl-icon"><i class="fas fa-envelope"></i></div>
+            <div class="cl-text">
+              <span class="cl-label">Email</span>
+              <span class="cl-value">arifali87903@gmail.com</span>
+            </div>
+            <i class="fas fa-arrow-right cl-arrow"></i>
+          </a>
+
+          <a href="tel:+918273619031" class="contact-link">
+            <div class="cl-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="cl-text">
+              <span class="cl-label">Phone</span>
+              <span class="cl-value">+91 82736 19031</span>
+            </div>
+            <i class="fas fa-arrow-right cl-arrow"></i>
+          </a>
+
+          <a href="https://github.com/arifali82" target="_blank" rel="noopener" class="contact-link">
+            <div class="cl-icon"><i class="fab fa-github"></i></div>
+            <div class="cl-text">
+              <span class="cl-label">GitHub</span>
+              <span class="cl-value">github.com/arifali82</span>
+            </div>
+            <i class="fas fa-arrow-right cl-arrow"></i>
+          </a>
+
+          <div class="contact-link" style="cursor:default;">
+            <div class="cl-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="cl-text">
+              <span class="cl-label">Location</span>
+              <span class="cl-value">Firozabad, Uttar Pradesh, India</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form reveal">
+        <h3>Send a message</h3>
+        <p class="contact-desc">This form opens your email app so you can send your message directly.</p>
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" required placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email" required placeholder="john@example.com">
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required placeholder="Hello Arif, I'd like to talk about..."></textarea>
+          </div>
+          <button type="submit" class="form-btn">Send Message</button>
+          <p id="formStatus" role="status" aria-live="polite" style="margin-top:1rem; font-size:0.85rem; text-align:center; color:var(--accent);"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-left">Let's build something <span class="accent">clear.</span></div>
+    <div class="footer-right">
+      <a href="#work">Work</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <a href="mailto:arifali87903@gmail.com">Email</a>
+      <span id="live-time" style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-muted);"></span>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- AI CHATBOT -->
+  <button type="button" class="chatbot-toggle" id="chatbotToggle" aria-label="Open chat assistant">
+    <i class="fas fa-comment-dots"></i>
+  </button>
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chat-header">
+      <span><i class="fas fa-robot" style="color:var(--accent);"></i> Ask me anything</span>
+      <button id="chatClose" type="button" aria-label="Close chat"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="chat-body" id="chatBody" role="log" aria-live="polite" aria-label="Chat conversation">
+      <div class="chat-msg bot">Hi! I'm Arif's AI assistant. Ask me about his skills, education, or projects!</div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Type a message..." autocomplete="off" aria-label="Message for the chat assistant">
+      <button id="chatSend" type="button" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <script>
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ===== SCROLL PROGRESS BAR & ROLLER ===== */
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const scrollPercent = docHeight === 0 ? 0 : Math.min(100, (scrollTop / docHeight) * 100);
+      
+      document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+      
+      const rollerThumb = document.getElementById('scrollRollerThumb');
+      if(rollerThumb) {
+        const rollerContainerHeight = 120; 
+        const thumbHeight = 20;
+        const maxTop = rollerContainerHeight - thumbHeight;
+        rollerThumb.style.top = (scrollPercent / 100) * maxTop + 'px';
+      }
+    });
+
+    /* ===== LIVE LOCAL TIME (Firozabad) ===== */
+    function updateTime() {
+      const options = { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true };
+      const timeString = new Date().toLocaleTimeString('en-US', options);
+      document.getElementById('live-time').textContent = `Local time: ${timeString}`;
+    }
+    updateTime();
+    setInterval(updateTime, 60000);
+
+    /* ===== DATA SCIENCE BACKGROUND CANVAS ===== */
+    (function() {
+      const canvas = document.getElementById('data-canvas');
+      if (!canvas || prefersReducedMotion) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      let width, height;
+      let particles = [];
+      const particleCount = 60;
+      const connectionDistance = 150;
+      const mouse = { x: null, y: null, radius: 200 };
+      const graphColor1 = '255, 107, 61'; // accent
+      const graphColor2 = '255, 179, 71'; // accent-2
+      let scrollOffset = 0;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.x;
+        mouse.y = e.y;
+      });
+      window.addEventListener('mouseout', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      window.addEventListener('scroll', () => {
+        scrollOffset = window.scrollY * 0.5;
+      });
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.vx = (Math.random() - 0.5) * 1.5;
+          this.vy = (Math.random() - 0.5) * 1.5;
+          this.size = Math.random() * 2 + 1;
+          this.baseY = this.y;
+        }
+        update() {
+          this.x += this.vx;
+          this.y = this.baseY + Math.sin(Date.now() * 0.001 + this.x * 0.01) * 5 - (scrollOffset % height);
+
+          if (this.x < 0 || this.x > width) this.vx *= -1;
+          if (this.y < 0) this.baseY += height;
+          if (this.y > height) this.baseY -= height;
+
+          if (mouse.x != null) {
+            let dx = mouse.x - this.x;
+            let dy = mouse.y - this.y;
+            let distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance > 0 && distance < mouse.radius) {
+              const force = (mouse.radius - distance) / mouse.radius;
+              const directionX = dx / distance;
+              const directionY = dy / distance;
+              this.vx -= directionX * force * 0.5;
+              this.baseY -= directionY * force * 0.5;
+            }
+          }
+
+          const maxSpeed = 2;
+          const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+          if (speed > maxSpeed) {
+            this.vx = (this.vx / speed) * maxSpeed;
+            this.vy = (this.vy / speed) * maxSpeed;
+          }
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${graphColor1}, 0.4)`;
+          ctx.fill();
+        }
+      }
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
+      }
+
+      /* ===== GRAPH ANIMATION ===== */
+      function drawGraphs() {
+        const time = Date.now() * 0.001;
+        
+        // Graph 1: Red/Orange line
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(${graphColor1}, 0.2)`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let x = 0; x < width; x += 5) {
+          const y = height / 2 + Math.sin(x * 0.005 + time) * 100 + Math.cos(x * 0.01 + time * 0.5) * 50;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Graph 2: Yellow line
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(${graphColor2}, 0.15)`;
+        ctx.lineWidth = 2;
+        for (let x = 0; x < width; x += 5) {
+          const y = height / 2 + Math.cos(x * 0.008 + time * 1.2) * 150 + Math.sin(x * 0.015 + time) * 30;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Graph 3: Pulsing Scatter Plot dots on the line
+        for (let i = 0; i < 10; i++) {
+          const x = (width / 10) * i;
+          const y = height / 2 + Math.sin(x * 0.005 + time) * 100 + Math.cos(x * 0.01 + time * 0.5) * 50;
+          ctx.beginPath();
+          ctx.arc(x, y, 3 + Math.sin(time * 2 + i) * 2, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${graphColor1}, 0.6)`;
+          ctx.fill();
+        }
+      }
+
+      let animationFrame = 0;
+      function animate() {
+        if (document.hidden) {
+          animationFrame = 0;
+          return;
+        }
+        ctx.clearRect(0, 0, width, height);
+        
+        drawGraphs();
+
+        particles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+
+        // Draw connections
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < connectionDistance) {
+              const opacity = 1 - (distance / connectionDistance);
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(${graphColor1}, ${opacity * 0.1})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        animationFrame = requestAnimationFrame(animate);
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = 0;
+        } else if (!animationFrame) {
+          animate();
+        }
+      });
+      animate();
+    })();
+
+    /* ===== SCROLL REVEAL ===== */
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    reveals.forEach(el => observer.observe(el));
+
+    /* ===== PROGRESS BAR & NUMBER ROLLER ANIMATION ===== */
+    const bars = document.querySelectorAll('.sem-progress .fill');
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const fill = entry.target;
+          fill.style.width = fill.getAttribute('data-width');
+          barObserver.unobserve(fill);
+        }
+      });
+    }, { threshold: 0.4 });
+    bars.forEach(bar => barObserver.observe(bar));
+
+    // Number Roller for CGPA
+    const cgpaCounter = document.getElementById('cgpa-counter');
+    let cgpaAnimated = false;
+    
+    const cgpaObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !cgpaAnimated) {
+          cgpaAnimated = true;
+          const target = parseFloat(cgpaCounter.getAttribute('data-target'));
+          let current = 0;
+          const duration = 1500;
+          const stepTime = 16;
+          const steps = duration / stepTime;
+          const increment = target / steps;
+
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              current = target;
+              clearInterval(timer);
+            }
+            cgpaCounter.textContent = current.toFixed(2);
+          }, stepTime);
+        }
+      });
+    }, { threshold: 0.5 });
+    
+    if(cgpaCounter) cgpaObserver.observe(cgpaCounter);
+
+    /* ===== MOBILE MENU ===== */
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+    const closeMenu = document.getElementById('closeMenu');
+
+    function openMenu() {
+      mobileMenu.classList.add('open');
+      mobileOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenuFn() {
+      mobileMenu.classList.remove('open');
+      mobileOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', openMenu);
+    closeMenu.addEventListener('click', closeMenuFn);
+    mobileOverlay.addEventListener('click', closeMenuFn);
+
+    /* ===== SMOOTH SCROLL FOR ALL ANCHOR LINKS ===== */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+          closeMenuFn();
+        }
+      });
+    });
+
+    /* ===== ACTIVE NAV HIGHLIGHTING ===== */
+    const sections = document.querySelectorAll('section[id], div[id="cert"]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -50% 0px' });
+
+    sections.forEach(section => sectionObserver.observe(section));
+
+    /* ===== MAGNETIC BUTTONS ===== */
+    document.querySelectorAll('.magnetic').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = `translate(0px, 0px)`;
+        btn.style.transition = 'transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)';
+        setTimeout(() => { btn.style.transition = ''; }, 400);
+      });
+    });
+
+    /* ===== 3D TILT CARDS ===== */
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -5;
+        const rotateY = ((x - centerX) / centerX) * 5;
+        
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        card.style.transition = 'transform 0.1s ease';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+        card.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)';
+      });
+    });
+
+    /* ===== BACK TO TOP BUTTON ===== */
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+
+    /* ===== AI CHATBOT ===== */
+    const chatbotToggle = document.getElementById('chatbotToggle');
+    const chatbotWindow = document.getElementById('chatbotWindow');
+    const chatClose = document.getElementById('chatClose');
+    const chatBody = document.getElementById('chatBody');
+    const chatInput = document.getElementById('chatInput');
+    const chatSend = document.getElementById('chatSend');
+
+    chatbotToggle.addEventListener('click', () => {
+      chatbotWindow.classList.toggle('open');
+    });
+    chatClose.addEventListener('click', () => {
+      chatbotWindow.classList.remove('open');
+    });
+
+    const botReplies = {
+      'skills': 'Arif knows Python, Pandas, NumPy, Matplotlib, scikit-learn, SQL, C++, Java, HTML/CSS, and Git.',
+      'education': 'He is pursuing BCA at J.S. University (2024-2027) and is currently in his 5th semester. He scored 73.6% in Intermediate and 76.8% in Secondary.',
+      'projects': 'His main projects include Sales Data Analysis (EDA), Student Performance Predictor, and Database Design coursework.',
+      'cert': 'He holds the "Ultimate Job Ready Data Science Course" certification from CodeWithHarry, completed on 22 June 2026.',
+      'contact': 'You can email him at arifali87903@gmail.com or call +91 82736 19031.',
+      'default': 'I can tell you about Arif\'s skills, education, projects, certification, or contact info. Try asking about one of those!'
+    };
+
+    function addMessage(text, sender) {
+      const div = document.createElement('div');
+      div.className = `chat-msg ${sender}`;
+      div.textContent = text;
+      chatBody.appendChild(div);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function handleChat() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+      addMessage(text, 'user');
+      chatInput.value = '';
+
+      setTimeout(() => {
+        let reply = botReplies['default'];
+        const lower = text.toLowerCase();
+        if (lower.includes('skill')) reply = botReplies['skills'];
+        else if (lower.includes('educat') || lower.includes('bca') || lower.includes('study')) reply = botReplies['education'];
+        else if (lower.includes('project') || lower.includes('work')) reply = botReplies['projects'];
+        else if (lower.includes('cert') || lower.includes('course')) reply = botReplies['cert'];
+        else if (lower.includes('contact') || lower.includes('email') || lower.includes('phone')) reply = botReplies['contact'];
+        
+        addMessage(reply, 'bot');
+      }, 600);
+    }
+
+    chatSend.addEventListener('click', handleChat);
+    chatInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') handleChat();
+    });
+
+    /* ===== STATIC HOSTING CONTACT FORM ===== */
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!this.reportValidity()) return;
+
+      const formData = new FormData(this);
+      const name = String(formData.get('name') || '').trim();
+      const email = String(formData.get('email') || '').trim();
+      const message = String(formData.get('message') || '').trim();
+      const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      const status = document.getElementById('formStatus');
+
+      status.textContent = 'Opening your email app. Review and send the message there.';
+      window.location.href = `mailto:arifali87903@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
